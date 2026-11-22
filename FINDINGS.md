@@ -1,5 +1,8 @@
 # Findings, 2026-10-24
 
+**Recheck on the 0.14.1 wheel, 2026-11-22.** `envs/dataprof014` now holds 0.14.1; all nine
+dataprof cells give the verdicts and failed checks recorded below. The other tools were not rerun.
+
 **Recheck on the 0.14.0 wheel, 2026-11-17.** `envs/dataprof014` holds 0.14.0, and
 scenario A uses its new rules: `unique_columns` for R2 (AndreaBozzo/dataprof#904),
 an exact `max_null_count` for R1, and `forbid_findings=["locale_numbers"]` for R7.
