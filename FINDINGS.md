@@ -1,5 +1,9 @@
 # Findings, 2026-10-24
 
+**Recheck on the 0.15.0 wheel, 2026-12-06.** `envs/dataprof015` holds 0.15.0; all nine
+dataprof cells give the verdicts and failed checks recorded below (satellite sweep against the
+PyPI wheel). The other tools were not rerun.
+
 **Recheck on the 0.14.1 wheel, 2026-11-22.** `envs/dataprof014` now holds 0.14.1; all nine
 dataprof cells give the verdicts and failed checks recorded below. The other tools were not rerun.
 
