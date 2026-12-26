@@ -1,8 +1,19 @@
-# Same rules, five tools
+# Same rules, six tools
 
 An experiment outside the [dataprof](https://github.com/AndreaBozzo/dataprof) repo. One orders file accepted
 yesterday, one batch today with seven planted defects (see `make_data.py`).
-Each tool gets the same job, written the way its docs suggest.
+Each tool gets the scenarios it supports, written the way its docs suggest.
+
+| Tool | A: rules I write | B: learned | C: zero config |
+|---|---|---|---|
+| [dataprof](https://github.com/AndreaBozzo/dataprof) | yes | yes | yes |
+| [pandera](https://github.com/unionai-oss/pandera) | yes | yes | |
+| [DQX](https://github.com/databrickslabs/dqx) | yes | yes | |
+| [Soda](https://github.com/sodadata/soda-core) | yes | | |
+| [Great Expectations](https://github.com/fivetran/great_expectations) | yes | | |
+| [ydata-profiling](https://github.com/Data-Centric-AI-Community/fg-data-profiling) | | | yes |
+
+Results are in [FINDINGS.md](FINDINGS.md).
 
 ## The rules (scenario A: rules I write)
 
