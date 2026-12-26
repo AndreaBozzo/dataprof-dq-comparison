@@ -8,6 +8,9 @@ Planted in today.csv (and absent from accepted.csv):
   D5 email_null_jump  email null rate 2% -> ~15%
   D6 added_column     a new column coupon_code
   D7 locale_numbers   40 amounts written '12,50' instead of '12.50'
+
+work/only_D1.csv to only_D7.csv are clean days with one defect each, so a tool gets credit for a defect
+only when that defect alone makes it fail.
 """
 
 import csv
@@ -21,10 +24,10 @@ STATUSES = ["pending", "paid", "shipped", "cancelled"]
 COUNTRIES = ["IT", "DE", "FR", "ES", "US"]
 
 
-def base_rows(rng, day, email_null_rate, first_id):
+def base_rows(rng, day, email_null_rate, first_id, n=N):
     start = datetime.fromisoformat(day)
     rows = []
-    for i in range(first_id, first_id + N):
+    for i in range(first_id, first_id + n):
         rows.append(
             {
                 "order_id": i,
@@ -44,6 +47,32 @@ def write(path, rows, fields):
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
+
+
+def single(defect):
+    """A clean day carrying one defect, with the same row counts as today.csv."""
+    rng = random.Random(26)
+    rows = base_rows(rng, "2026-10-23", 0.15 if defect == "D5" else 0.02, 3 * N + 1)
+    picks = rng.sample(range(100, N), 40)
+    if defect == "D1":
+        for k, i in enumerate(picks[:5]):
+            rows[i]["order_id"] = rows[k]["order_id"]
+    elif defect == "D2":
+        for i in picks[:30]:
+            rows[i]["customer_id"] = ""
+    elif defect == "D3":
+        for i in picks[:4]:
+            rows[i]["amount"] = f"-{rng.uniform(1, 50):.2f}"
+    elif defect == "D4":
+        for i in picks[:15]:
+            rows[i]["status"] = "shiped"
+    elif defect == "D6":
+        for row in rows:
+            row["coupon_code"] = rng.choice(["", "", "", "WELCOME10", "BF2026"])
+    elif defect == "D7":
+        for i in picks:
+            rows[i]["amount"] = rows[i]["amount"].replace(".", ",")
+    return rows
 
 
 def main():
@@ -72,6 +101,11 @@ def main():
     write(OUT / "today.csv", today, fields + ["coupon_code"])
     # A clean next day: no defects, ids continue. Learned rules must pass it.
     write(OUT / "clean.csv", base_rows(random.Random(25), "2026-10-22", 0.02, 2 * N + 1), fields)
+    work = OUT.parent / "work"
+    work.mkdir(exist_ok=True)
+    for d in range(1, 8):
+        rows = single(f"D{d}")
+        write(work / f"only_D{d}.csv", rows, list(rows[0]))
     print("wrote", OUT / "accepted.csv", OUT / "today.csv", OUT / "clean.csv")
 
 

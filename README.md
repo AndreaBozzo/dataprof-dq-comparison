@@ -45,15 +45,17 @@ meet. The layout is Windows (`envs/<tool>/Scripts/python.exe`); the versions
 are the ones in [FINDINGS.md](FINDINGS.md).
 
 ```bash
-for spec in "dataprof016 dataprof==0.16.0" "soda soda-duckdb==4.28.0" \
-            "pandera pandera==0.34.1" "gx great-expectations==1.24.1" \
-            "dqx databricks-labs-dqx==0.17.0 pyspark==3.5.9" "ydata ydata-profiling==4.18.4"; do
+for spec in "dataprof016 dataprof==0.16.0" "soda435 soda-duckdb==4.35.0" \
+            "pandera0371 pandera==0.37.1 pandas==3.1.2" "gx125 great-expectations==1.25.0" \
+            "dqx0172 databricks-labs-dqx==0.17.2 pyspark==3.5.9 pandas==3.1.0 pyarrow==26.0.0" \
+            "ydata4184 ydata-profiling==4.18.4 setuptools<80"; do
   set -- $spec; env=$1; shift
   uv venv --python 3.12 envs/$env && uv pip install --python envs/$env/Scripts/python.exe "$@"
 done
 ```
 
 DQX also needs Java 17 (`JAVA_HOME`, default Temurin 17 under
-`C:/Program Files/Eclipse Adoptium`); ydata-profiling needs `setuptools<80`.
+`C:/Program Files/Eclipse Adoptium`).
 
-Run: `python make_data.py && python run.py`.
+Run: `python make_data.py && python run.py`. For time and memory by file size, run
+`uv run --no-project --with psutil python scale.py`, which takes about four minutes.

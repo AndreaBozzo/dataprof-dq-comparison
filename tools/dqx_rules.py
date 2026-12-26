@@ -4,6 +4,7 @@ import sys
 from common import emit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+CHECKS = os.environ.get("DQX_CHECKS", os.path.join(HERE, "..", "configs", "dqx", "checks.yml"))
 
 # >>> user
 from unittest.mock import MagicMock  # DQEngine pings a Databricks workspace on construction
@@ -14,7 +15,7 @@ from pyspark.sql import SparkSession
 
 spark = SparkSession.builder.master("local[2]").getOrCreate()
 df = spark.read.csv(sys.argv[1], header=True, inferSchema=True)
-checks = yaml.safe_load(open(os.path.join(HERE, "..", "configs", "dqx", "checks.yml")))
+checks = yaml.safe_load(open(CHECKS))
 engine = DQEngine(MagicMock(), spark)
 valid, invalid = engine.apply_checks_by_metadata_and_split(df, checks)
 # <<< user

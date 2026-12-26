@@ -13,7 +13,7 @@
    "tool": "dataprof",
    "scenario": "A rules",
    "file": "clean",
-   "seconds": 0.5,
+   "seconds": 0.7,
    "passed": true,
    "failed": [],
    "note": "pass"
@@ -22,12 +22,13 @@
    "tool": "dataprof",
    "scenario": "A rules",
    "file": "today",
-   "seconds": 0.4,
+   "seconds": 0.6,
    "passed": false,
    "failed": [
-    "forbid_finding:None",
+    "max_invalid_count:amount",
     "max_null_count:customer_id",
     "max_null_percentage:email",
+    "min_value:amount",
     "unique_column:order_id"
    ],
    "note": "fail"
@@ -36,7 +37,7 @@
    "tool": "soda",
    "scenario": "A rules",
    "file": "accepted",
-   "seconds": 0.9,
+   "seconds": 3.8,
    "passed": true,
    "failed": [],
    "note": null
@@ -45,7 +46,7 @@
    "tool": "soda",
    "scenario": "A rules",
    "file": "clean",
-   "seconds": 0.8,
+   "seconds": 4.0,
    "passed": true,
    "failed": [],
    "note": null
@@ -54,7 +55,7 @@
    "tool": "soda",
    "scenario": "A rules",
    "file": "today",
-   "seconds": 0.9,
+   "seconds": 2.0,
    "passed": false,
    "failed": [
     "FAILED:None:schema",
@@ -64,13 +65,13 @@
     "NOT_EVALUATED:order_id:duplicate",
     "NOT_EVALUATED:status:invalid"
    ],
-   "note": "Query execution failed, continuing with remaining checks: Could not execute aggregation query: Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required\n\nLINE 11:        SUM(CASE WHEN NOT(\"amount\" IS NULL) AND \"amount\" < 0 THEN 1 END) AS \"m_5\",\n                                                        ^^^^^^^^^^^^"
+   "note": "Query execution failed, continuing with remaining checks: Could not execute aggregation query: Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required\n\nLINE 11:        SUM(CASE WHEN NOT(\"amount\" IS NULL) AND \"amount\" < 0 THEN 1 END) AS \"m_5\",\n                                                                 ^"
   },
   {
    "tool": "pandera",
    "scenario": "A rules",
    "file": "accepted",
-   "seconds": 0.8,
+   "seconds": 1.6,
    "passed": true,
    "failed": [],
    "note": null
@@ -79,7 +80,7 @@
    "tool": "pandera",
    "scenario": "A rules",
    "file": "clean",
-   "seconds": 0.8,
+   "seconds": 1.4,
    "passed": true,
    "failed": [],
    "note": null
@@ -88,7 +89,7 @@
    "tool": "pandera",
    "scenario": "A rules",
    "file": "today",
-   "seconds": 0.8,
+   "seconds": 1.5,
    "passed": false,
    "failed": [
     "amount:dtype('float64')",
@@ -106,7 +107,7 @@
    "tool": "gx",
    "scenario": "A rules",
    "file": "accepted",
-   "seconds": 2.7,
+   "seconds": 5.7,
    "passed": true,
    "failed": [],
    "note": null
@@ -115,7 +116,7 @@
    "tool": "gx",
    "scenario": "A rules",
    "file": "clean",
-   "seconds": 2.6,
+   "seconds": 5.4,
    "passed": true,
    "failed": [],
    "note": null
@@ -124,7 +125,7 @@
    "tool": "gx",
    "scenario": "A rules",
    "file": "today",
-   "seconds": 2.7,
+   "seconds": 6.8,
    "passed": false,
    "failed": [
     "None:expect_table_columns_to_match_set",
@@ -141,7 +142,7 @@
    "tool": "dqx",
    "scenario": "A rules",
    "file": "accepted",
-   "seconds": 9.0,
+   "seconds": 35.3,
    "passed": true,
    "failed": [],
    "note": "0 invalid rows"
@@ -150,7 +151,7 @@
    "tool": "dqx",
    "scenario": "A rules",
    "file": "clean",
-   "seconds": 8.9,
+   "seconds": 9.8,
    "passed": true,
    "failed": [],
    "note": "0 invalid rows"
@@ -159,7 +160,7 @@
    "tool": "dqx",
    "scenario": "A rules",
    "file": "today",
-   "seconds": 9.3,
+   "seconds": 10.1,
    "passed": false,
    "failed": [
     "amount_less_than_limit",
@@ -175,7 +176,7 @@
    "tool": "dataprof",
    "scenario": "B learned",
    "file": "accepted",
-   "seconds": 0.4,
+   "seconds": 0.2,
    "passed": true,
    "failed": [],
    "note": "pass"
@@ -184,7 +185,7 @@
    "tool": "dataprof",
    "scenario": "B learned",
    "file": "clean",
-   "seconds": 0.3,
+   "seconds": 0.2,
    "passed": true,
    "failed": [],
    "note": "pass"
@@ -193,12 +194,41 @@
    "tool": "dataprof",
    "scenario": "B learned",
    "file": "today",
-   "seconds": 0.4,
+   "seconds": 0.2,
    "passed": false,
    "failed": [
     "forbid_added_column:coupon_code",
     "max_null_percentage_increase:email",
     "max_quality_score_drop:None"
+   ],
+   "note": "fail"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "B starter policy",
+   "file": "accepted",
+   "seconds": 0.2,
+   "passed": true,
+   "failed": [],
+   "note": "pass"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "B starter policy",
+   "file": "clean",
+   "seconds": 0.2,
+   "passed": true,
+   "failed": [],
+   "note": "pass"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "B starter policy",
+   "file": "today",
+   "seconds": 0.2,
+   "passed": false,
+   "failed": [
+    "unique_column:order_id"
    ],
    "note": "fail"
   },
@@ -215,11 +245,11 @@
    "tool": "pandera",
    "scenario": "B learned",
    "file": "clean",
-   "seconds": 0.8,
+   "seconds": 0.9,
    "passed": false,
    "failed": [
     "created_at:less_than_or_equal_to(2026-10-20 23:59:21)",
-    "order_id:less_than_or_equal_to(10000.0)"
+    "order_id:less_than_or_equal_to(10000)"
    ],
    "note": null
   },
@@ -227,7 +257,7 @@
    "tool": "pandera",
    "scenario": "B learned",
    "file": "today",
-   "seconds": 0.8,
+   "seconds": 0.9,
    "passed": false,
    "failed": [
     "amount:coerce_dtype('float64')",
@@ -238,7 +268,7 @@
     "customer_id:coerce_dtype('int64')",
     "customer_id:dtype('int64')",
     "customer_id:not_nullable",
-    "order_id:less_than_or_equal_to(10000.0)"
+    "order_id:less_than_or_equal_to(10000)"
    ],
    "note": null
   },
@@ -246,20 +276,20 @@
    "tool": "dqx",
    "scenario": "B learned",
    "file": "accepted",
-   "seconds": 11.3,
+   "seconds": 13.0,
    "passed": false,
    "failed": [
     "amount_isnt_in_range",
     "customer_id_isnt_in_range",
     "order_id_isnt_in_range"
    ],
-   "note": "13 rules: is_not_null({'column': 'order_id'}); is_in_range({'column': 'order_id', 'min_limit': 4, 'max_limit': 3262}); is_not_null({'column': 'customer_id'}); is_in_range({'column': 'customer_id', 'min_limit': 1000, 'max_limit': 9997}); is_not_null({'column': 'amount'}); is_in_range({'column': 'amount', 'min_limit': 1.15, 'max_limit': 499.69}); is_not_empty({'column': 'email', 'trim_strings': True}); is_not_null_and_not_empty({'column': 'country', 'trim_strings': True}); is_in_list({'column': 'country', 'allowed': [\"'DE'\", \"'FR'\", \"'IT'\", \"'ES'\", \"'US'\"]}); is_not_null_and_not_empty({'column': 'status', 'trim_strings': True}); is_in_list({'column': 'status', 'allowed': [\"'pending'\", \"'shipped'\", \"'cancelled'\", \"'paid'\"]}); is_not_null({'column': 'created_at'}); is_in_range({'column': 'created_at', 'min_limit': '2026-10-19T00:00:00.000000+0000', 'max_limit': '2026-10-21T00:00:00.000000+0000'})"
+   "note": "13 rules: is_not_null({'column': 'order_id'}); is_in_range({'column': 'order_id', 'min_limit': 2, 'max_limit': 3355}); is_not_null({'column': 'customer_id'}); is_in_range({'column': 'customer_id', 'min_limit': 1004, 'max_limit': 9996}); is_not_null({'column': 'amount'}); is_in_range({'column': 'amount', 'min_limit': 1.3, 'max_limit': 499.47}); is_not_empty({'column': 'email', 'trim_strings': True}); is_not_null_and_not_empty({'column': 'country', 'trim_strings': True}); is_in_list({'column': 'country', 'allowed': [\"'ES'\", \"'US'\", \"'IT'\", \"'DE'\", \"'FR'\"]}); is_not_null_and_not_empty({'column': 'status', 'trim_strings': True}); is_in_list({'column': 'status', 'allowed': [\"'pending'\", \"'shipped'\", \"'cancelled'\", \"'paid'\"]}); is_not_null({'column': 'created_at'}); is_in_range({'column': 'created_at', 'min_limit': '2026-10-19T00:00:00.000000+0000', 'max_limit': '2026-10-21T00:00:00.000000+0000'})"
   },
   {
    "tool": "dqx",
    "scenario": "B learned",
    "file": "clean",
-   "seconds": 11.7,
+   "seconds": 13.0,
    "passed": false,
    "failed": [
     "amount_isnt_in_range",
@@ -267,13 +297,13 @@
     "customer_id_isnt_in_range",
     "order_id_isnt_in_range"
    ],
-   "note": "13 rules: is_not_null({'column': 'order_id'}); is_in_range({'column': 'order_id', 'min_limit': 5, 'max_limit': 3351}); is_not_null({'column': 'customer_id'}); is_in_range({'column': 'customer_id', 'min_limit': 1000, 'max_limit': 9997}); is_not_null({'column': 'amount'}); is_in_range({'column': 'amount', 'min_limit': 1.31, 'max_limit': 499.15}); is_not_empty({'column': 'email', 'trim_strings': True}); is_not_null_and_not_empty({'column': 'country', 'trim_strings': True}); is_in_list({'column': 'country', 'allowed': [\"'FR'\", \"'IT'\", \"'ES'\", \"'DE'\", \"'US'\"]}); is_not_null_and_not_empty({'column': 'status', 'trim_strings': True}); is_in_list({'column': 'status', 'allowed': [\"'shipped'\", \"'cancelled'\", \"'pending'\", \"'paid'\"]}); is_not_null({'column': 'created_at'}); is_in_range({'column': 'created_at', 'min_limit': '2026-10-19T00:00:00.000000+0000', 'max_limit': '2026-10-21T00:00:00.000000+0000'})"
+   "note": "13 rules: is_not_null({'column': 'order_id'}); is_in_range({'column': 'order_id', 'min_limit': 1, 'max_limit': 3210}); is_not_null({'column': 'customer_id'}); is_in_range({'column': 'customer_id', 'min_limit': 1000, 'max_limit': 9997}); is_not_null({'column': 'amount'}); is_in_range({'column': 'amount', 'min_limit': 1.79, 'max_limit': 499.69}); is_not_empty({'column': 'email', 'trim_strings': True}); is_not_null_and_not_empty({'column': 'country', 'trim_strings': True}); is_in_list({'column': 'country', 'allowed': [\"'FR'\", \"'ES'\", \"'IT'\", \"'DE'\", \"'US'\"]}); is_not_null_and_not_empty({'column': 'status', 'trim_strings': True}); is_in_list({'column': 'status', 'allowed': [\"'cancelled'\", \"'pending'\", \"'paid'\", \"'shipped'\"]}); is_not_null({'column': 'created_at'}); is_in_range({'column': 'created_at', 'min_limit': '2026-10-19T00:00:00.000000+0000', 'max_limit': '2026-10-21T00:00:00.000000+0000'})"
   },
   {
    "tool": "dqx",
    "scenario": "B learned",
    "file": "today",
-   "seconds": 11.3,
+   "seconds": 15.0,
    "passed": false,
    "failed": [
     "amount_isnt_in_range",
@@ -283,13 +313,13 @@
     "order_id_isnt_in_range",
     "status_other_value"
    ],
-   "note": "13 rules: is_not_null({'column': 'order_id'}); is_in_range({'column': 'order_id', 'min_limit': 10, 'max_limit': 3185}); is_not_null({'column': 'customer_id'}); is_in_range({'column': 'customer_id', 'min_limit': 1000, 'max_limit': 9997}); is_not_null({'column': 'amount'}); is_in_range({'column': 'amount', 'min_limit': 1.08, 'max_limit': 497.21}); is_not_empty({'column': 'email', 'trim_strings': True}); is_not_null_and_not_empty({'column': 'country', 'trim_strings': True}); is_in_list({'column': 'country', 'allowed': [\"'IT'\", \"'DE'\", \"'FR'\", \"'ES'\", \"'US'\"]}); is_not_null_and_not_empty({'column': 'status', 'trim_strings': True}); is_in_list({'column': 'status', 'allowed': [\"'cancelled'\", \"'pending'\", \"'paid'\", \"'shipped'\"]}); is_not_null({'column': 'created_at'}); is_in_range({'column': 'created_at', 'min_limit': '2026-10-19T00:00:00.000000+0000', 'max_limit': '2026-10-21T00:00:00.000000+0000'})"
+   "note": "13 rules: is_not_null({'column': 'order_id'}); is_in_range({'column': 'order_id', 'min_limit': 2, 'max_limit': 3199}); is_not_null({'column': 'customer_id'}); is_in_range({'column': 'customer_id', 'min_limit': 1005, 'max_limit': 9996}); is_not_null({'column': 'amount'}); is_in_range({'column': 'amount', 'min_limit': 1.15, 'max_limit': 499.69}); is_not_empty({'column': 'email', 'trim_strings': True}); is_not_null_and_not_empty({'column': 'country', 'trim_strings': True}); is_in_list({'column': 'country', 'allowed': [\"'ES'\", \"'FR'\", \"'US'\", \"'IT'\", \"'DE'\"]}); is_not_null_and_not_empty({'column': 'status', 'trim_strings': True}); is_in_list({'column': 'status', 'allowed': [\"'pending'\", \"'shipped'\", \"'cancelled'\", \"'paid'\"]}); is_not_null({'column': 'created_at'}); is_in_range({'column': 'created_at', 'min_limit': '2026-10-19T00:00:00.000000+0000', 'max_limit': '2026-10-21T00:00:00.000000+0000'})"
   },
   {
    "tool": "dataprof",
    "scenario": "C zero",
    "file": "accepted",
-   "seconds": 0.4,
+   "seconds": 0.2,
    "passed": true,
    "failed": [
     "info:sensitive_pattern:email"
@@ -300,7 +330,7 @@
    "tool": "dataprof",
    "scenario": "C zero",
    "file": "clean",
-   "seconds": 0.4,
+   "seconds": 0.2,
    "passed": true,
    "failed": [
     "info:sensitive_pattern:email"
@@ -311,7 +341,7 @@
    "tool": "dataprof",
    "scenario": "C zero",
    "file": "today",
-   "seconds": 0.4,
+   "seconds": 0.2,
    "passed": true,
    "failed": [
     "info:sensitive_pattern:email",
@@ -324,7 +354,7 @@
    "tool": "ydata",
    "scenario": "C zero",
    "file": "accepted",
-   "seconds": 3.7,
+   "seconds": 3.6,
    "passed": true,
    "failed": [
     "MISSING:email",
@@ -337,7 +367,7 @@
    "tool": "ydata",
    "scenario": "C zero",
    "file": "clean",
-   "seconds": 3.5,
+   "seconds": 3.6,
    "passed": true,
    "failed": [
     "MISSING:email",
@@ -350,7 +380,7 @@
    "tool": "ydata",
    "scenario": "C zero",
    "file": "today",
-   "seconds": 3.5,
+   "seconds": 4.9,
    "passed": true,
    "failed": [
     "MISSING:coupon_code",
@@ -360,43 +390,855 @@
    "note": null
   }
  ],
+ "single_defects": [
+  {
+   "tool": "dataprof",
+   "scenario": "A rules",
+   "defect": "D1",
+   "passed": false,
+   "failed": [
+    "unique_column:order_id"
+   ],
+   "note": "fail"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "A rules",
+   "defect": "D2",
+   "passed": false,
+   "failed": [
+    "max_null_count:customer_id"
+   ],
+   "note": "fail"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "A rules",
+   "defect": "D3",
+   "passed": false,
+   "failed": [
+    "min_value:amount"
+   ],
+   "note": "fail"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "A rules",
+   "defect": "D4",
+   "passed": true,
+   "failed": [],
+   "note": "pass"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "A rules",
+   "defect": "D5",
+   "passed": false,
+   "failed": [
+    "max_null_percentage:email"
+   ],
+   "note": "fail"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "A rules",
+   "defect": "D6",
+   "passed": true,
+   "failed": [],
+   "note": "pass"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "A rules",
+   "defect": "D7",
+   "passed": false,
+   "failed": [
+    "max_invalid_count:amount",
+    "min_value:amount"
+   ],
+   "note": "fail"
+  },
+  {
+   "tool": "soda",
+   "scenario": "A rules",
+   "defect": "D1",
+   "passed": false,
+   "failed": [
+    "FAILED:order_id:duplicate"
+   ],
+   "note": null
+  },
+  {
+   "tool": "soda",
+   "scenario": "A rules",
+   "defect": "D2",
+   "passed": false,
+   "failed": [
+    "FAILED:customer_id:missing"
+   ],
+   "note": null
+  },
+  {
+   "tool": "soda",
+   "scenario": "A rules",
+   "defect": "D3",
+   "passed": false,
+   "failed": [
+    "FAILED:amount:invalid"
+   ],
+   "note": null
+  },
+  {
+   "tool": "soda",
+   "scenario": "A rules",
+   "defect": "D4",
+   "passed": false,
+   "failed": [
+    "FAILED:status:invalid"
+   ],
+   "note": null
+  },
+  {
+   "tool": "soda",
+   "scenario": "A rules",
+   "defect": "D5",
+   "passed": false,
+   "failed": [
+    "FAILED:email:missing"
+   ],
+   "note": null
+  },
+  {
+   "tool": "soda",
+   "scenario": "A rules",
+   "defect": "D6",
+   "passed": false,
+   "failed": [
+    "FAILED:None:schema"
+   ],
+   "note": null
+  },
+  {
+   "tool": "soda",
+   "scenario": "A rules",
+   "defect": "D7",
+   "passed": false,
+   "failed": [
+    "FAILED:None:schema",
+    "NOT_EVALUATED:amount:invalid",
+    "NOT_EVALUATED:customer_id:missing",
+    "NOT_EVALUATED:email:missing",
+    "NOT_EVALUATED:order_id:duplicate",
+    "NOT_EVALUATED:status:invalid"
+   ],
+   "note": "Query execution failed, continuing with remaining checks: Could not execute aggregation query: Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required\n\nLINE 11:        SUM(CASE WHEN NOT(\"amount\" IS NULL) AND \"amount\" < 0 THEN 1 END) AS \"m_5\",\n                                                                 ^"
+  },
+  {
+   "tool": "pandera",
+   "scenario": "A rules",
+   "defect": "D1",
+   "passed": false,
+   "failed": [
+    "order_id:field_uniqueness"
+   ],
+   "note": null
+  },
+  {
+   "tool": "pandera",
+   "scenario": "A rules",
+   "defect": "D2",
+   "passed": false,
+   "failed": [
+    "customer_id:dtype('int64')",
+    "customer_id:not_nullable"
+   ],
+   "note": null
+  },
+  {
+   "tool": "pandera",
+   "scenario": "A rules",
+   "defect": "D3",
+   "passed": false,
+   "failed": [
+    "amount:greater_than_or_equal_to(0)"
+   ],
+   "note": null
+  },
+  {
+   "tool": "pandera",
+   "scenario": "A rules",
+   "defect": "D4",
+   "passed": false,
+   "failed": [
+    "status:isin(['pending', 'paid', 'shipped', 'cancelled'])"
+   ],
+   "note": null
+  },
+  {
+   "tool": "pandera",
+   "scenario": "A rules",
+   "defect": "D5",
+   "passed": false,
+   "failed": [
+    "email:<lambda>"
+   ],
+   "note": null
+  },
+  {
+   "tool": "pandera",
+   "scenario": "A rules",
+   "defect": "D6",
+   "passed": false,
+   "failed": [
+    "None:column_in_schema"
+   ],
+   "note": null
+  },
+  {
+   "tool": "pandera",
+   "scenario": "A rules",
+   "defect": "D7",
+   "passed": false,
+   "failed": [
+    "amount:dtype('float64')",
+    "amount:greater_than_or_equal_to(0)"
+   ],
+   "note": null
+  },
+  {
+   "tool": "gx",
+   "scenario": "A rules",
+   "defect": "D1",
+   "passed": false,
+   "failed": [
+    "order_id:expect_column_values_to_be_unique"
+   ],
+   "note": null
+  },
+  {
+   "tool": "gx",
+   "scenario": "A rules",
+   "defect": "D2",
+   "passed": false,
+   "failed": [
+    "customer_id:expect_column_values_to_not_be_null"
+   ],
+   "note": null
+  },
+  {
+   "tool": "gx",
+   "scenario": "A rules",
+   "defect": "D3",
+   "passed": false,
+   "failed": [
+    "amount:expect_column_values_to_be_between"
+   ],
+   "note": null
+  },
+  {
+   "tool": "gx",
+   "scenario": "A rules",
+   "defect": "D4",
+   "passed": false,
+   "failed": [
+    "status:expect_column_values_to_be_in_set"
+   ],
+   "note": null
+  },
+  {
+   "tool": "gx",
+   "scenario": "A rules",
+   "defect": "D5",
+   "passed": false,
+   "failed": [
+    "email:expect_column_values_to_not_be_null"
+   ],
+   "note": null
+  },
+  {
+   "tool": "gx",
+   "scenario": "A rules",
+   "defect": "D6",
+   "passed": false,
+   "failed": [
+    "None:expect_table_columns_to_match_set"
+   ],
+   "note": null
+  },
+  {
+   "tool": "gx",
+   "scenario": "A rules",
+   "defect": "D7",
+   "passed": false,
+   "failed": [
+    "amount:expect_column_values_to_be_between",
+    "amount:expect_column_values_to_be_in_type_list"
+   ],
+   "note": null
+  },
+  {
+   "tool": "dqx",
+   "scenario": "A rules",
+   "defect": "D1",
+   "passed": false,
+   "failed": [
+    "order_id_is_not_unique"
+   ],
+   "note": "10 invalid rows"
+  },
+  {
+   "tool": "dqx",
+   "scenario": "A rules",
+   "defect": "D2",
+   "passed": false,
+   "failed": [
+    "customer_id_is_null"
+   ],
+   "note": "30 invalid rows"
+  },
+  {
+   "tool": "dqx",
+   "scenario": "A rules",
+   "defect": "D3",
+   "passed": false,
+   "failed": [
+    "amount_less_than_limit"
+   ],
+   "note": "4 invalid rows"
+  },
+  {
+   "tool": "dqx",
+   "scenario": "A rules",
+   "defect": "D4",
+   "passed": false,
+   "failed": [
+    "status_is_not_in_the_list"
+   ],
+   "note": "15 invalid rows"
+  },
+  {
+   "tool": "dqx",
+   "scenario": "A rules",
+   "defect": "D5",
+   "passed": false,
+   "failed": [
+    "count_greater_than_limit"
+   ],
+   "note": "10000 invalid rows"
+  },
+  {
+   "tool": "dqx",
+   "scenario": "A rules",
+   "defect": "D6",
+   "passed": false,
+   "failed": [
+    "has_invalid_schema"
+   ],
+   "note": "10000 invalid rows"
+  },
+  {
+   "tool": "dqx",
+   "scenario": "A rules",
+   "defect": "D7",
+   "passed": false,
+   "failed": [
+    "has_invalid_schema"
+   ],
+   "note": "10000 invalid rows"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "B learned",
+   "defect": "D1",
+   "passed": true,
+   "failed": [],
+   "note": "pass"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "B learned",
+   "defect": "D2",
+   "passed": true,
+   "failed": [],
+   "note": "pass"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "B learned",
+   "defect": "D3",
+   "passed": true,
+   "failed": [],
+   "note": "pass"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "B learned",
+   "defect": "D4",
+   "passed": true,
+   "failed": [],
+   "note": "pass"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "B learned",
+   "defect": "D5",
+   "passed": false,
+   "failed": [
+    "max_null_percentage_increase:email"
+   ],
+   "note": "fail"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "B learned",
+   "defect": "D6",
+   "passed": false,
+   "failed": [
+    "forbid_added_column:coupon_code",
+    "max_quality_score_drop:None"
+   ],
+   "note": "fail"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "B learned",
+   "defect": "D7",
+   "passed": true,
+   "failed": [],
+   "note": "pass"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "B starter policy",
+   "defect": "D1",
+   "passed": false,
+   "failed": [
+    "unique_column:order_id"
+   ],
+   "note": "fail"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "B starter policy",
+   "defect": "D2",
+   "passed": true,
+   "failed": [],
+   "note": "pass"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "B starter policy",
+   "defect": "D3",
+   "passed": true,
+   "failed": [],
+   "note": "pass"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "B starter policy",
+   "defect": "D4",
+   "passed": true,
+   "failed": [],
+   "note": "pass"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "B starter policy",
+   "defect": "D5",
+   "passed": true,
+   "failed": [],
+   "note": "pass"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "B starter policy",
+   "defect": "D6",
+   "passed": true,
+   "failed": [],
+   "note": "pass"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "B starter policy",
+   "defect": "D7",
+   "passed": true,
+   "failed": [],
+   "note": "pass"
+  },
+  {
+   "tool": "pandera",
+   "scenario": "B learned",
+   "defect": "D1",
+   "passed": false,
+   "failed": [
+    "created_at:less_than_or_equal_to(2026-10-20 23:59:21)",
+    "order_id:less_than_or_equal_to(10000)"
+   ],
+   "note": null
+  },
+  {
+   "tool": "pandera",
+   "scenario": "B learned",
+   "defect": "D2",
+   "passed": false,
+   "failed": [
+    "created_at:less_than_or_equal_to(2026-10-20 23:59:21)",
+    "customer_id:coerce_dtype('int64')",
+    "customer_id:dtype('int64')",
+    "customer_id:not_nullable",
+    "order_id:less_than_or_equal_to(10000)"
+   ],
+   "note": null
+  },
+  {
+   "tool": "pandera",
+   "scenario": "B learned",
+   "defect": "D3",
+   "passed": false,
+   "failed": [
+    "amount:greater_than_or_equal_to(1.08)",
+    "created_at:less_than_or_equal_to(2026-10-20 23:59:21)",
+    "order_id:less_than_or_equal_to(10000)"
+   ],
+   "note": null
+  },
+  {
+   "tool": "pandera",
+   "scenario": "B learned",
+   "defect": "D4",
+   "passed": false,
+   "failed": [
+    "created_at:less_than_or_equal_to(2026-10-20 23:59:21)",
+    "order_id:less_than_or_equal_to(10000)"
+   ],
+   "note": null
+  },
+  {
+   "tool": "pandera",
+   "scenario": "B learned",
+   "defect": "D5",
+   "passed": false,
+   "failed": [
+    "amount:less_than_or_equal_to(499.97)",
+    "created_at:less_than_or_equal_to(2026-10-20 23:59:21)",
+    "order_id:less_than_or_equal_to(10000)"
+   ],
+   "note": null
+  },
+  {
+   "tool": "pandera",
+   "scenario": "B learned",
+   "defect": "D6",
+   "passed": false,
+   "failed": [
+    "created_at:less_than_or_equal_to(2026-10-20 23:59:21)",
+    "order_id:less_than_or_equal_to(10000)"
+   ],
+   "note": null
+  },
+  {
+   "tool": "pandera",
+   "scenario": "B learned",
+   "defect": "D7",
+   "passed": false,
+   "failed": [
+    "amount:coerce_dtype('float64')",
+    "amount:dtype('float64')",
+    "amount:greater_than_or_equal_to(1.08)",
+    "amount:less_than_or_equal_to(499.97)",
+    "created_at:less_than_or_equal_to(2026-10-20 23:59:21)",
+    "order_id:less_than_or_equal_to(10000)"
+   ],
+   "note": null
+  },
+  {
+   "tool": "dqx",
+   "scenario": "B learned",
+   "defect": "D1",
+   "passed": false,
+   "failed": [
+    "amount_isnt_in_range",
+    "created_at_isnt_in_range",
+    "customer_id_isnt_in_range",
+    "order_id_isnt_in_range"
+   ],
+   "note": "13 rules: is_not_null({'column': 'order_id'}); is_in_range({'column': 'order_id', 'min_limit': 2, 'max_limit': 3423}); is_not_null({'column': 'customer_id'}); is_in_range({'column': 'customer_id', 'min_limit': 1004, 'max_limit': 9999}); is_not_null({'column': 'amount'}); is_in_range({'column': 'amount', 'min_limit': 1.08, 'max_limit': 498.08}); is_not_empty({'column': 'email', 'trim_strings': True}); is_not_null_and_not_empty({'column': 'country', 'trim_strings': True}); is_in_list({'column': 'country', 'allowed': [\"'ES'\", \"'IT'\", \"'FR'\", \"'DE'\", \"'US'\"]}); is_not_null_and_not_empty({'column': 'status', 'trim_strings': True}); is_in_list({'column': 'status', 'allowed': [\"'pending'\", \"'cancelled'\", \"'shipped'\", \"'paid'\"]}); is_not_null({'column': 'created_at'}); is_in_range({'column': 'created_at', 'min_limit': '2026-10-19T00:00:00.000000+0000', 'max_limit': '2026-10-21T00:00:00.000000+0000'})"
+  },
+  {
+   "tool": "dqx",
+   "scenario": "B learned",
+   "defect": "D2",
+   "passed": false,
+   "failed": [
+    "amount_isnt_in_range",
+    "created_at_isnt_in_range",
+    "customer_id_is_null",
+    "customer_id_isnt_in_range",
+    "order_id_isnt_in_range"
+   ],
+   "note": "13 rules: is_not_null({'column': 'order_id'}); is_in_range({'column': 'order_id', 'min_limit': 1, 'max_limit': 3229}); is_not_null({'column': 'customer_id'}); is_in_range({'column': 'customer_id', 'min_limit': 1010, 'max_limit': 9989}); is_not_null({'column': 'amount'}); is_in_range({'column': 'amount', 'min_limit': 1.91, 'max_limit': 499.47}); is_not_empty({'column': 'email', 'trim_strings': True}); is_not_null_and_not_empty({'column': 'country', 'trim_strings': True}); is_in_list({'column': 'country', 'allowed': [\"'FR'\", \"'ES'\", \"'IT'\", \"'DE'\", \"'US'\"]}); is_not_null_and_not_empty({'column': 'status', 'trim_strings': True}); is_in_list({'column': 'status', 'allowed': [\"'cancelled'\", \"'pending'\", \"'paid'\", \"'shipped'\"]}); is_not_null({'column': 'created_at'}); is_in_range({'column': 'created_at', 'min_limit': '2026-10-19T00:00:00.000000+0000', 'max_limit': '2026-10-21T00:00:00.000000+0000'})"
+  },
+  {
+   "tool": "dqx",
+   "scenario": "B learned",
+   "defect": "D3",
+   "passed": false,
+   "failed": [
+    "amount_isnt_in_range",
+    "created_at_isnt_in_range",
+    "customer_id_isnt_in_range",
+    "order_id_isnt_in_range"
+   ],
+   "note": "13 rules: is_not_null({'column': 'order_id'}); is_in_range({'column': 'order_id', 'min_limit': 1, 'max_limit': 3393}); is_not_null({'column': 'customer_id'}); is_in_range({'column': 'customer_id', 'min_limit': 1005, 'max_limit': 9999}); is_not_null({'column': 'amount'}); is_in_range({'column': 'amount', 'min_limit': 1.15, 'max_limit': 499.69}); is_not_empty({'column': 'email', 'trim_strings': True}); is_not_null_and_not_empty({'column': 'country', 'trim_strings': True}); is_in_list({'column': 'country', 'allowed': [\"'FR'\", \"'ES'\", \"'US'\", \"'IT'\", \"'DE'\"]}); is_not_null_and_not_empty({'column': 'status', 'trim_strings': True}); is_in_list({'column': 'status', 'allowed': [\"'cancelled'\", \"'pending'\", \"'shipped'\", \"'paid'\"]}); is_not_null({'column': 'created_at'}); is_in_range({'column': 'created_at', 'min_limit': '2026-10-19T00:00:00.000000+0000', 'max_limit': '2026-10-21T00:00:00.000000+0000'})"
+  },
+  {
+   "tool": "dqx",
+   "scenario": "B learned",
+   "defect": "D4",
+   "passed": false,
+   "failed": [
+    "amount_isnt_in_range",
+    "created_at_isnt_in_range",
+    "customer_id_isnt_in_range",
+    "order_id_isnt_in_range",
+    "status_other_value"
+   ],
+   "note": "13 rules: is_not_null({'column': 'order_id'}); is_in_range({'column': 'order_id', 'min_limit': 11, 'max_limit': 3320}); is_not_null({'column': 'customer_id'}); is_in_range({'column': 'customer_id', 'min_limit': 1010, 'max_limit': 9997}); is_not_null({'column': 'amount'}); is_in_range({'column': 'amount', 'min_limit': 1.31, 'max_limit': 499.69}); is_not_empty({'column': 'email', 'trim_strings': True}); is_not_null_and_not_empty({'column': 'country', 'trim_strings': True}); is_in_list({'column': 'country', 'allowed': [\"'IT'\", \"'ES'\", \"'DE'\", \"'FR'\", \"'US'\"]}); is_not_null_and_not_empty({'column': 'status', 'trim_strings': True}); is_in_list({'column': 'status', 'allowed': [\"'cancelled'\", \"'pending'\", \"'paid'\", \"'shipped'\"]}); is_not_null({'column': 'created_at'}); is_in_range({'column': 'created_at', 'min_limit': '2026-10-19T00:00:00.000000+0000', 'max_limit': '2026-10-21T00:00:00.000000+0000'})"
+  },
+  {
+   "tool": "dqx",
+   "scenario": "B learned",
+   "defect": "D5",
+   "passed": false,
+   "failed": [
+    "amount_isnt_in_range",
+    "created_at_isnt_in_range",
+    "customer_id_isnt_in_range",
+    "order_id_isnt_in_range"
+   ],
+   "note": "13 rules: is_not_null({'column': 'order_id'}); is_in_range({'column': 'order_id', 'min_limit': 4, 'max_limit': 3327}); is_not_null({'column': 'customer_id'}); is_in_range({'column': 'customer_id', 'min_limit': 1000, 'max_limit': 9997}); is_not_null({'column': 'amount'}); is_in_range({'column': 'amount', 'min_limit': 1.63, 'max_limit': 499.37}); is_not_empty({'column': 'email', 'trim_strings': True}); is_not_null_and_not_empty({'column': 'country', 'trim_strings': True}); is_in_list({'column': 'country', 'allowed': [\"'DE'\", \"'ES'\", \"'IT'\", \"'FR'\", \"'US'\"]}); is_not_null_and_not_empty({'column': 'status', 'trim_strings': True}); is_in_list({'column': 'status', 'allowed': [\"'pending'\", \"'paid'\", \"'shipped'\", \"'cancelled'\"]}); is_not_null({'column': 'created_at'}); is_in_range({'column': 'created_at', 'min_limit': '2026-10-19T00:00:00.000000+0000', 'max_limit': '2026-10-21T00:00:00.000000+0000'})"
+  },
+  {
+   "tool": "dqx",
+   "scenario": "B learned",
+   "defect": "D6",
+   "passed": false,
+   "failed": [
+    "amount_isnt_in_range",
+    "created_at_isnt_in_range",
+    "customer_id_isnt_in_range",
+    "order_id_isnt_in_range"
+   ],
+   "note": "13 rules: is_not_null({'column': 'order_id'}); is_in_range({'column': 'order_id', 'min_limit': 7, 'max_limit': 3275}); is_not_null({'column': 'customer_id'}); is_in_range({'column': 'customer_id', 'min_limit': 1018, 'max_limit': 9996}); is_not_null({'column': 'amount'}); is_in_range({'column': 'amount', 'min_limit': 1.31, 'max_limit': 499.69}); is_not_empty({'column': 'email', 'trim_strings': True}); is_not_null_and_not_empty({'column': 'country', 'trim_strings': True}); is_in_list({'column': 'country', 'allowed': [\"'US'\", \"'IT'\", \"'FR'\", \"'ES'\", \"'DE'\"]}); is_not_null_and_not_empty({'column': 'status', 'trim_strings': True}); is_in_list({'column': 'status', 'allowed': [\"'shipped'\", \"'cancelled'\", \"'pending'\", \"'paid'\"]}); is_not_null({'column': 'created_at'}); is_in_range({'column': 'created_at', 'min_limit': '2026-10-19T00:00:00.000000+0000', 'max_limit': '2026-10-21T00:00:00.000000+0000'})"
+  },
+  {
+   "tool": "dqx",
+   "scenario": "B learned",
+   "defect": "D7",
+   "passed": false,
+   "failed": [
+    "amount_isnt_in_range",
+    "created_at_isnt_in_range",
+    "customer_id_isnt_in_range",
+    "order_id_isnt_in_range"
+   ],
+   "note": "13 rules: is_not_null({'column': 'order_id'}); is_in_range({'column': 'order_id', 'min_limit': 1, 'max_limit': 3220}); is_not_null({'column': 'customer_id'}); is_in_range({'column': 'customer_id', 'min_limit': 1010, 'max_limit': 9997}); is_not_null({'column': 'amount'}); is_in_range({'column': 'amount', 'min_limit': 1.48, 'max_limit': 499.69}); is_not_empty({'column': 'email', 'trim_strings': True}); is_not_null_and_not_empty({'column': 'country', 'trim_strings': True}); is_in_list({'column': 'country', 'allowed': [\"'FR'\", \"'US'\", \"'IT'\", \"'DE'\", \"'ES'\"]}); is_not_null_and_not_empty({'column': 'status', 'trim_strings': True}); is_in_list({'column': 'status', 'allowed': [\"'cancelled'\", \"'shipped'\", \"'pending'\", \"'paid'\"]}); is_not_null({'column': 'created_at'}); is_in_range({'column': 'created_at', 'min_limit': '2026-10-19T00:00:00.000000+0000', 'max_limit': '2026-10-21T00:00:00.000000+0000'})"
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "C zero",
+   "defect": "D1",
+   "passed": true,
+   "failed": [
+    "info:sensitive_pattern:email"
+   ],
+   "note": null
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "C zero",
+   "defect": "D2",
+   "passed": true,
+   "failed": [
+    "info:sensitive_pattern:email"
+   ],
+   "note": null
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "C zero",
+   "defect": "D3",
+   "passed": true,
+   "failed": [
+    "info:sensitive_pattern:email"
+   ],
+   "note": null
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "C zero",
+   "defect": "D4",
+   "passed": true,
+   "failed": [
+    "info:sensitive_pattern:email"
+   ],
+   "note": null
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "C zero",
+   "defect": "D5",
+   "passed": true,
+   "failed": [
+    "info:sensitive_pattern:email"
+   ],
+   "note": null
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "C zero",
+   "defect": "D6",
+   "passed": true,
+   "failed": [
+    "info:sensitive_pattern:email",
+    "warning:null_heavy:coupon_code"
+   ],
+   "note": null
+  },
+  {
+   "tool": "dataprof",
+   "scenario": "C zero",
+   "defect": "D7",
+   "passed": true,
+   "failed": [
+    "info:sensitive_pattern:email",
+    "warning:locale_numbers:amount"
+   ],
+   "note": null
+  },
+  {
+   "tool": "ydata",
+   "scenario": "C zero",
+   "defect": "D1",
+   "passed": true,
+   "failed": [
+    "MISSING:email",
+    "UNIFORM:order_id"
+   ],
+   "note": null
+  },
+  {
+   "tool": "ydata",
+   "scenario": "C zero",
+   "defect": "D2",
+   "passed": true,
+   "failed": [
+    "MISSING:email",
+    "UNIFORM:order_id",
+    "UNIQUE:order_id"
+   ],
+   "note": null
+  },
+  {
+   "tool": "ydata",
+   "scenario": "C zero",
+   "defect": "D3",
+   "passed": true,
+   "failed": [
+    "MISSING:email",
+    "UNIFORM:order_id",
+    "UNIQUE:order_id"
+   ],
+   "note": null
+  },
+  {
+   "tool": "ydata",
+   "scenario": "C zero",
+   "defect": "D4",
+   "passed": true,
+   "failed": [
+    "MISSING:email",
+    "UNIFORM:order_id",
+    "UNIQUE:order_id"
+   ],
+   "note": null
+  },
+  {
+   "tool": "ydata",
+   "scenario": "C zero",
+   "defect": "D5",
+   "passed": true,
+   "failed": [
+    "MISSING:email",
+    "UNIFORM:order_id",
+    "UNIQUE:order_id"
+   ],
+   "note": null
+  },
+  {
+   "tool": "ydata",
+   "scenario": "C zero",
+   "defect": "D6",
+   "passed": true,
+   "failed": [
+    "MISSING:coupon_code",
+    "MISSING:email",
+    "UNIFORM:order_id",
+    "UNIQUE:order_id"
+   ],
+   "note": null
+  },
+  {
+   "tool": "ydata",
+   "scenario": "C zero",
+   "defect": "D7",
+   "passed": true,
+   "failed": [
+    "MISSING:email",
+    "UNIFORM:order_id",
+    "UNIQUE:order_id"
+   ],
+   "note": null
+  }
+ ],
  "meta": {
   "lines": {
-   "dataprof|A rules": 9,
+   "dataprof|A rules": 11,
    "soda|A rules": 41,
    "pandera|A rules": 20,
    "gx|A rules": 26,
    "dqx|A rules": 37,
    "dataprof|B learned": 10,
+   "dataprof|B starter policy": 3,
    "pandera|B learned": 8,
    "dqx|B learned": 11,
    "dataprof|C zero": 2,
    "ydata|C zero": 3
   },
   "footprint": {
-   "dataprof014": {
+   "dataprof016": {
     "packages": 1,
-    "mb": 27
+    "mb": 25
    },
-   "soda": {
+   "soda435": {
     "packages": 30,
-    "mb": 75
+    "mb": 71
    },
-   "pandera": {
-    "packages": 15,
-    "mb": 107
+   "pandera0371": {
+    "packages": 14,
+    "mb": 108
    },
-   "gx": {
-    "packages": 37,
-    "mb": 275
+   "gx125": {
+    "packages": 36,
+    "mb": 276
    },
-   "dqx": {
+   "dqx0172": {
     "packages": 31,
-    "mb": 597
+    "mb": 607
    },
-   "ydata": {
-    "packages": 56,
-    "mb": 515
+   "ydata4184": {
+    "packages": 55,
+    "mb": 518
    }
   },
   "python": "3.15.1 (main, Oct 21 2026, 17:51:31) [MSC v.1951 64 bit (AMD64)]"

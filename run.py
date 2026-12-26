@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -17,17 +18,19 @@ JAVA_HOME = os.environ.get("JAVA_HOME", "C:/Program Files/Eclipse Adoptium/jdk-1
 # (tool, scenario, script, env python, config files, needs baseline arg)
 RUNS = [
     ("dataprof", "A rules", "dataprof_rules.py", DP_DEV, [], None),
-    ("soda", "A rules", "soda_rules.py", "soda", ["configs/soda/ds.yml", "configs/soda/contract.yml"], None),
-    ("pandera", "A rules", "pandera_rules.py", "pandera", [], None),
-    ("gx", "A rules", "gx_rules.py", "gx", [], None),
-    ("dqx", "A rules", "dqx_rules.py", "dqx", ["configs/dqx/checks.yml"], None),
+    ("soda", "A rules", "soda_rules.py", "soda435", ["configs/soda/ds.yml", "configs/soda/contract.yml"], None),
+    ("pandera", "A rules", "pandera_rules.py", "pandera0371", [], None),
+    ("gx", "A rules", "gx_rules.py", "gx125", [], None),
+    ("dqx", "A rules", "dqx_rules.py", "dqx0172", ["configs/dqx/checks.yml"], None),
     ("dataprof", "B learned", "dataprof_learned.py", DP_DEV, [], "work/accepted.json"),
-    ("pandera", "B learned", "pandera_learned.py", "pandera", [], "data/accepted.csv"),
-    ("dqx", "B learned", "dqx_learned.py", "dqx", [], "data/accepted.csv"),
+    ("dataprof", "B starter policy", "dataprof_starter.py", DP_DEV, [], "work/accepted.json"),
+    ("pandera", "B learned", "pandera_learned.py", "pandera0371", [], "data/accepted.csv"),
+    ("dqx", "B learned", "dqx_learned.py", "dqx0172", [], "data/accepted.csv"),
     ("dataprof", "C zero", "dataprof_zero.py", DP_DEV, [], None),
-    ("ydata", "C zero", "ydata_zero.py", "ydata", [], None),
+    ("ydata", "C zero", "ydata_zero.py", "ydata4184", [], None),
 ]
 FILES = ["accepted", "clean", "today"]
+DEFECTS = [f"D{d}" for d in range(1, 8)]
 
 
 def py(env):
@@ -53,26 +56,54 @@ def footprint(env):
     return {"packages": len(dists), "mb": round(size / 1e6)}
 
 
+def tool_env():
+    return dict(os.environ, JAVA_HOME=JAVA_HOME, PYSPARK_PYTHON=py("dqx0172"), PYTHONIOENCODING="utf-8")
+
+
+def run_one(script, envname, base, path, env):
+    args = [py(envname), script, str(path)] + ([str(ROOT / base)] if base else [])
+    t0 = time.perf_counter()
+    p = subprocess.run(args, cwd=TOOLS, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    dt = time.perf_counter() - t0
+    line = next((ln for ln in p.stdout.splitlines() if ln.startswith("RESULT ")), None)
+    res = json.loads(line[7:]) if line else {"passed": None, "failed": [], "note": (p.stderr or p.stdout)[-600:]}
+    return dt, res
+
+
+def singles(env):
+    """Which defects a tool catches when each one is alone in the file. Tools in parallel, files one by one."""
+
+    def tool_runs(run):
+        tool, scenario, script, envname, _, base = run
+        return [
+            {"tool": tool, "scenario": scenario, "defect": d, **run_one(script, envname, base, ROOT / "work" / f"only_{d}.csv", env)[1]}
+            for d in DEFECTS
+        ]
+
+    with ThreadPoolExecutor(4) as pool:
+        return [r for rows in pool.map(tool_runs, RUNS) for r in rows]
+
+
 def main():
     subprocess.run([str(DP_DEV), "-c", f"import dataprof as dp; dp.profile(r'{DATA / 'accepted.csv'}').save(r'{ROOT / 'work' / 'accepted.json'}')"], check=True)
-    env = dict(os.environ, JAVA_HOME=JAVA_HOME, PYSPARK_PYTHON=py("dqx"), PYTHONIOENCODING="utf-8")
+    (ROOT / "work" / "orders.duckdb").unlink(missing_ok=True)  # an older DuckDB cannot open a newer one's file
+    env = tool_env()
     out = []
     for tool, scenario, script, envname, configs, base in RUNS:
         for f in FILES:
-            args = [py(envname), script, str(DATA / f"{f}.csv")] + ([str(ROOT / base)] if base else [])
-            t0 = time.perf_counter()
-            p = subprocess.run(args, cwd=TOOLS, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
-            dt = time.perf_counter() - t0
-            line = next((ln for ln in p.stdout.splitlines() if ln.startswith("RESULT ")), None)
-            res = json.loads(line[7:]) if line else {"passed": None, "failed": [], "note": (p.stderr or p.stdout)[-600:]}
+            dt, res = run_one(script, envname, base, DATA / f"{f}.csv", env)
             out.append({"tool": tool, "scenario": scenario, "file": f, "seconds": round(dt, 1), **res})
             print(f"{tool:9} {scenario:10} {f:9} {dt:5.1f}s passed={res['passed']} {res['failed']}", flush=True)
+    alone = singles(env)
+    for tool, scenario, *_ in RUNS:
+        cells = {r["defect"]: r for r in alone if (r["tool"], r["scenario"]) == (tool, scenario)}
+        print(f"{tool:9} {scenario:16}", {d: ("fail" if c["passed"] is False else c["passed"], c["failed"]) for d, c in cells.items()})
     meta = {
         "lines": {f"{t}|{s}": user_lines(sc, c) for t, s, sc, _, c, _ in RUNS},
-        "footprint": {e: footprint(e) for e in ["dataprof016", "soda", "pandera", "gx", "dqx", "ydata"]},
+        "footprint": {e: footprint(e) for e in ["dataprof016", "soda435", "pandera0371", "gx125", "dqx0172", "ydata4184"]},
         "python": sys.version,
     }
-    (ROOT / "results.json").write_text(json.dumps({"runs": out, "meta": meta}, indent=1))
+    (ROOT / "results.json").write_text(json.dumps({"runs": out, "single_defects": alone, "meta": meta}, indent=1))
     print(json.dumps(meta, indent=1))
 
 
